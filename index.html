@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#090b16">
+  <title>Night City: Afterimage</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="game-shell" aria-label="Night City: Afterimage game">
+    <canvas id="game" aria-label="Game world"></canvas>
+    <div class="scanlines" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">NC</span><span>NIGHT CITY <i>///</i> AFTERIMAGE</span></div>
+      <div class="chapter"><span class="live-dot"></span><span id="chapter-label">WATSON • LITTLE CHINA</span></div>
+      <button id="pause-button" class="icon-button" aria-label="Pause">Ⅱ</button>
+    </header>
+    <section class="hud-left" aria-label="Player status">
+      <div class="hud-card vitals"><div class="hud-label">DAVID MARTINEZ <span>LV 04</span></div><div class="bar"><i id="health-fill"></i></div><div class="vitals-bottom"><span>HP <b id="health-text">100</b></span><span>STREET CRED <b id="cred-text">08</b></span></div></div>
+      <div class="hud-card chrome"><div class="hud-label">CYBERWARE LOAD <span id="chrome-text">32%</span></div><div class="bar chrome-bar"><i id="chrome-fill"></i></div><div class="chrome-caption">SANDEVISTAN <span>READY</span></div></div>
+      <div id="objective-card" class="objective-card"><span class="objective-kicker">CURRENT OBJECTIVE</span><b id="objective-title">Find Lucy</b><span id="objective-detail">Meet her on the rooftop.</span></div>
+    </section>
+    <section class="hud-right">
+      <div class="minimap-frame"><div class="minimap-label">WATSON <span>01:42 AM</span></div><canvas id="minimap" width="160" height="160"></canvas><span class="map-crosshair">+</span></div>
+      <div class="weather"><span class="weather-icon">☂</span><span>ACID RAIN<br><b>18°C / NIGHT</b></span></div>
+    </section>
+    <div id="interaction-prompt" class="interaction-prompt"></div>
+    <div id="toast" class="toast"></div>
+    <div class="controls-hint"><span>WASD</span> MOVE <span>SHIFT</span> SANDEVISTAN <span>E</span> INTERACT <span>CLICK</span> FIRE</div>
+    <div class="dialogue hidden" id="dialogue"><div class="dialogue-card"><div class="speaker-line"><span id="speaker">LUCY</span><span class="speaker-rule"></span><span id="speaker-tag">Netrunner</span></div><p id="dialogue-text"></p><div id="choice-list" class="choice-list"></div><button id="continue-button" class="continue-button">CONTINUE <span>↵</span></button></div></div>
+    <div id="title-screen" class="screen visible"><div class="title-backdrop"></div><div class="title-content"><div class="eyebrow">A NIGHT CITY STORY • 2076</div><h1>AFTER<span>IMAGE</span></h1><p class="title-sub">THE CITY TAKES EVERYTHING.<br>WHAT YOU KEEP IS YOURS.</p><div class="title-rule"></div><p class="title-desc">Rain on the glass. Neon in your veins. One last night before everything changes.</p><button id="start-button" class="neon-button">JACK IN <span>↗</span></button><div class="title-footer">A playable story vignette <span>•</span> WASD / ARROWS to move <span>•</span> E to interact</div></div><div class="title-coordinate">WATSON, NIGHT CITY<br>34°41' N / 118°09' W</div></div>
+    <div id="pause-screen" class="screen"><div class="modal"><div class="eyebrow">NEURAL LINK PAUSED</div><h2>TAKE A BREATH.</h2><p>The city will still be here.</p><button id="resume-button" class="neon-button">RETURN TO NIGHT CITY <span>↗</span></button><div class="pause-controls">WASD MOVE · SHIFT SANDEVISTAN · CLICK FIRE · E INTERACT · ESC PAUSE</div></div></div>
+    <div id="ending-screen" class="screen"><div class="modal ending-modal"><div class="eyebrow">2076 • WATSON, AT DAWN</div><h2 id="ending-title">THE MOON IS STILL THERE.</h2><p id="ending-copy"></p><div class="ending-stats" id="ending-stats"></div><button id="replay-button" class="neon-button">RUN IT AGAIN <span>↻</span></button></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
