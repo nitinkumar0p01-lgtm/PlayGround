@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#080b12" />
+  <title>Cyberpunk: Broken Dreams — Night City</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Broken Dreams home"><span class="brand-mark">BD<span>_</span></span><span class="brand-copy">BROKEN DREAMS<small>NIGHT CITY · 2077</small></span></a>
+      <div class="district-tag"><i></i><span>WATSON</span><b>·</b><span>LITTLE CHINA</span></div>
+      <div class="top-right"><span class="clock"><span class="clock-dot"></span><span id="clock">23:48</span><small>FRI / 14 AUG</small></span><button class="icon-button" id="mapButton" aria-label="Open city map">⌖</button><button class="icon-button" id="pauseButton" aria-label="Pause game">Ⅱ</button></div>
+    </header>
+
+    <section class="game-layout">
+      <div class="world-column">
+        <section class="world-frame" aria-label="Night City game world">
+          <canvas id="gameCanvas" aria-label="Playable Night City. Use WASD to move, mouse to aim, click to fire."></canvas>
+          <div class="world-vignette"></div><div class="scanlines"></div>
+          <div class="world-topline"><div class="live-pill"><span></span> LIVE FEED</div><div class="weather"><span class="weather-icon">⌁</span> ACID RAIN <i></i> 18°C</div><div class="sector">SECTOR 04 <span>／</span> NC-07</div></div>
+          <div class="objective-banner"><span class="objective-icon">✳</span><div><small>ACTIVE OBJECTIVE <b>01 / 04</b></small><strong id="objectiveTitle">MEET THE CREW</strong><span id="objectiveHint">Follow the marker to the Afterlife</span></div><span class="objective-distance" id="distance">184 <small>M</small></span></div>
+          <div class="toast" id="toast" aria-live="polite"></div>
+          <div class="interaction-prompt" id="interactionPrompt"><kbd>E</kbd><span>INTERACT</span></div>
+          <div class="crosshair" id="crosshair"><i></i></div>
+          <div class="world-bottom"><div class="location-label"><span class="pin">⌖</span><div><b id="locationName">KABUKI MARKET</b><small>WATSON · NIGHT CITY</small></div></div><div class="world-controls"><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> MOVE</span><span><kbd>SHIFT</kbd> SPRINT</span><span><kbd>SPACE</kbd> SANDY</span></div><div class="world-status"><span class="threat-dot"></span> <b id="threatLabel">LOW THREAT</b></div></div>
+          <div class="touch-controls" id="touchControls"><div class="dpad"><button data-move="up">▲</button><div><button data-move="left">◀</button><button data-move="down">▼</button><button data-move="right">▶</button></div></div><div class="touch-actions"><button id="touchDash">SANDY</button><button id="touchFire">FIRE</button></div></div>
+        </section>
+        <section class="lower-bar">
+          <div class="player-chip"><div class="avatar">V<span>✦</span></div><div class="player-name"><b>V</b><small>EDGERUNNER · LVL 08</small></div><div class="level-progress"><div></div></div></div>
+          <div class="vitals"><div class="vital-row"><span class="vital-icon health-icon">✚</span><div class="meter"><div class="health-fill" id="healthFill"></div></div><b id="healthValue">84<span> / 100</span></b></div><div class="vital-row"><span class="vital-icon">◈</span><div class="meter"><div class="stamina-fill" id="staminaFill"></div></div><b id="staminaValue">72<span> / 100</span></b></div></div>
+          <div class="weapon-slots"><button class="weapon active" data-weapon="pistol"><span class="weapon-key">1</span><span class="weapon-glyph">⌁</span><span>UNITY<small>12 / 48</small></span></button><button class="weapon" data-weapon="katana"><span class="weapon-key">2</span><span class="weapon-glyph">╱</span><span>NEHAN<small>MELEE</small></span></button><button class="weapon" data-weapon="quickhack"><span class="weapon-key">3</span><span class="weapon-glyph">⌘</span><span>QUICKHACK<small id="hackLabel">READY</small></span></button></div>
+          <button class="cyberware-button" id="cyberwareButton"><span class="cyber-glyph">◉</span><span>CYBERWARE<small>3 INSTALLED</small></span><b>↗</b></button>
+        </section>
+      </div>
+
+      <aside class="side-panel">
+        <div class="panel-tabs"><button class="tab active" data-tab="mission">MISSION</button><button class="tab" data-tab="crew">THE CREW <span class="notification">1</span></button></div>
+        <section class="panel-content" id="missionPanel">
+          <div class="mission-heading"><div class="eyebrow"><span class="eyebrow-line"></span> MAIN JOB <span class="job-id">#NC-014</span></div><h1>THE<br/><em>AFTERLIFE</em></h1><p class="mission-deck">Every legend starts somewhere. Tonight, yours starts in the rain.</p></div>
+          <div class="mission-progress"><div class="progress-caption"><span>JOB PROGRESS</span><b id="progressText">01 <i>/</i> 04</b></div><div class="progress-track"><i id="missionProgress"></i></div></div>
+          <div class="objectives" id="objectives"><div class="objective complete"><span class="check">✓</span><span>Get the shard from Mama Welles</span><small>DONE</small></div><div class="objective current"><span class="objective-bullet"></span><span>Meet Jackie at the Afterlife</span><small>ACTIVE</small></div><div class="objective"><span class="objective-bullet"></span><span>Hear out the fixer</span><small>LOCKED</small></div><div class="objective"><span class="objective-bullet"></span><span>Choose your next move</span><small>LOCKED</small></div></div>
+          <div class="divider"></div>
+          <div class="crew-heading"><span class="eyebrow">YOUR PEOPLE</span><button class="text-link" id="crewTabLink">OPEN COMMS <b>↗</b></button></div>
+          <div class="crew-card"><div class="crew-avatar jackie-avatar">J<span class="online"></span></div><div class="crew-info"><b>Jackie Welles</b><small>CREW LEAD <i>·</i> ONLINE</small><span>“Don't keep a legend waiting, hermano.”</span></div><button class="comms-button" data-comms="jackie" aria-label="Message Jackie">↗</button></div>
+          <div class="crew-card"><div class="crew-avatar luna-avatar">L<span class="offline"></span></div><div class="crew-info"><b>Luna Reyes</b><small>NETRUNNER <i>·</i> OFFLINE</small><span>Last seen: Kabuki, 22:16</span></div><button class="comms-button" data-comms="luna" aria-label="Message Luna">⌁</button></div>
+          <div class="street-cred"><span class="cred-icon">✦</span><div><b>STREET CRED</b><small>THE CITY IS STARTING TO NOTICE</small></div><strong>12<span>/50</span></strong></div>
+        </section>
+        <section class="panel-content crew-panel hidden" id="crewPanel">
+          <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PEOPLE</div><h2 class="crew-title">FOUND<br/><em>FAMILY.</em></h2><p class="crew-intro">The city takes what it wants. These are the people you choose to keep.</p>
+          <button class="character-card" data-character="jackie"><div class="portrait jackie-portrait">J<span>CREW LEAD · SOLO</span></div><div class="character-body"><div><b>Jackie Welles</b><span class="relationship">TRUST <i>■■■■□□</i> 68%</span></div><p>Big heart. Bigger plans. Wants out of Heywood and into the big leagues.</p><small>“You and me? We're gonna be legends.”</small></div><span class="card-arrow">↗</span></button>
+          <button class="character-card" data-character="luna"><div class="portrait luna-portrait">L<span>NETRUNNER · GHOST</span></div><div class="character-body"><div><b>Luna Reyes</b><span class="relationship">BOND <i>■■■□□□</i> 42%</span></div><p>Quiet signal in a city that never shuts up. She sees more than she says.</p><small>“Don't confuse being alone with being free.”</small></div><span class="card-arrow">↗</span></button>
+          <div class="crew-note"><span>✦</span> Your choices shape who stays when the lights go out.</div>
+        </section>
+        <div class="panel-footer"><span><i></i> NIGHT CITY NCPD NETWORK</span><small>ENCRYPTED <b>·</b> v2.77.14</small></div>
+      </aside>
+    </section>
+
+    <div class="modal-backdrop hidden" id="modalBackdrop">
+      <section class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="Close">×</button><div class="modal-content" id="modalContent"></div></section>
+    </div>
+    <div class="dialogue-overlay hidden" id="dialogueOverlay"><div class="dialogue-card"><div class="dialogue-speaker"><div class="dialogue-avatar" id="dialogueAvatar">J</div><div><small id="dialogueRole">CREW LEAD</small><b id="dialogueName">JACKIE WELLES</b></div><span class="dialogue-line">INCOMING</span></div><p id="dialogueText"></p><div class="dialogue-choices" id="dialogueChoices"></div><button class="dialogue-close" id="dialogueClose">CLOSE COMMS <span>ESC</span></button></div></div>
+    <div class="map-overlay hidden" id="mapOverlay"><div class="map-header"><div><span class="eyebrow">NIGHT CITY · NC-07</span><h2>WATSON <em>DISTRICT</em></h2></div><button class="modal-close" id="mapClose">×</button></div><div class="map-grid" id="mapGrid"><div class="map-road road-h"></div><div class="map-road road-v"></div><div class="map-district-label">LITTLE CHINA</div><div class="map-marker player-marker">V</div><div class="map-marker objective-marker">✳</div><div class="map-label afterlife-label">THE AFTERLIFE</div><div class="map-label market-label">KABUKI MARKET</div></div><div class="map-legend"><span><i class="legend-player"></i> YOU</span><span><i class="legend-objective"></i> JOB OBJECTIVE</span><span><i class="legend-safe"></i> FRIENDLY</span><b>WATSON · NIGHT CITY</b></div></div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
